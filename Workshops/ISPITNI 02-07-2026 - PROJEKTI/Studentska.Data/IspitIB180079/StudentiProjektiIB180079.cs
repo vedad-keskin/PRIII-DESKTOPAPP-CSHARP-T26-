@@ -20,7 +20,7 @@ namespace Studentska.Data.IspitIB180079
         public DateTime RokZavrsetkaInfo => Projekat?.RokZavrsetka ?? DateTime.Now;
         public bool Arhivirana { get; set; }
 
-        public string ArhiviranaStanje => Arhivirana == true ? "Arhivirana" : "Aktivna";
+        public string ArhiviranaInfo => Arhivirana == true ? "Arhivirana" : "Aktivna";
 
     }
 }
