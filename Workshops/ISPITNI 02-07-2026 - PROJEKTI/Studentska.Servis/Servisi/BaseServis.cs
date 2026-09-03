@@ -1,12 +1,19 @@
-﻿namespace Studentska.Servis.Servisi
+﻿using Microsoft.EntityFrameworkCore;
+
+namespace Studentska.Servis.Servisi
 {
     public abstract class BaseServis<T> where T : class
     {
         protected StudentskaDbContext _dbContext = new StudentskaDbContext();
 
+
+        // List<Spol>
         public List<T> GetAll()
         {
-            return _dbContext.Set<T>().ToList();
+
+            //      db.Spolovi.ToList();
+            return _dbContext.Set<T>()
+                .ToList();
         }       
 
         public void Add(T obj)
@@ -26,6 +33,8 @@
             _dbContext.Set<T>().Remove(obj);
             _dbContext.SaveChanges();
         }
+
+
 
         public T? GetById(int id)
         {

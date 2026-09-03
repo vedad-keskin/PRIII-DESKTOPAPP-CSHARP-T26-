@@ -46,7 +46,7 @@ namespace Studentska.WinApp.IspitIB180079
 
                 var stanje = chbStanje.Checked;
 
-                if(projektiServis.GetAll().Exists(x => x.Naziv == naziv))
+                if(projektiServis.GetAll().Exists(x => x.Naziv.ToLower().Trim() == naziv.ToLower().Trim()))
                 {
 
                     MessageBox.Show($"Projekat sa nazivom {naziv} već postoji","Upozorenje",MessageBoxButtons.OK,MessageBoxIcon.Warning);

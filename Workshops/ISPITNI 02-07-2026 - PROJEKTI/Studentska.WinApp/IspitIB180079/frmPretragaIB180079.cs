@@ -17,6 +17,7 @@ namespace Studentska.WinApp.IspitIB180079
     {
         StudentiProjektiServis studentiProjektiServis = new StudentiProjektiServis();
         List<StudentiProjektiIB180079> studentiProjekti;
+
         public frmPretragaIB180079()
         {
             InitializeComponent();
@@ -29,9 +30,9 @@ namespace Studentska.WinApp.IspitIB180079
 
         private void UcitajStudentiProjekte()
         {
-            var pretraga = txtPretraga.Text.ToLower();
+            var pretraga = txtPretraga.Text.ToLower().Trim();
 
-            var status = cmbStatus.SelectedItem as string;
+            var status = cmbStatus.SelectedItem as string; // Sve / Pos.. 
 
             var stanje = cmbStanje.SelectedItem as string;
 
