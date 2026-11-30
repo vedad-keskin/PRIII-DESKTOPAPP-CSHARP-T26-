@@ -60,7 +60,8 @@ namespace Studentska.WinApp.IspitIB180079
                 }
                 else if (knjigaServis.GetAll().Exists(x => 
                 x.Naziv.ToLower() == naziv.ToLower() && 
-                x.Autor.ToLower() == autori.ToLower()))
+                x.Autor.ToLower() == autori.ToLower() &&
+                (knjiga == null || x.Id != knjiga.Id)))
                 {
 
                     MessageBox.Show("Nije dovoljeno unijeti knjigu sa istim nazivom i autorom", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
